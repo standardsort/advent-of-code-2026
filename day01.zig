@@ -18,6 +18,9 @@ pub fn main(init: std.process.Init) !void {
 
     const p1 = part1(allocator, numbers);
     std.debug.print("Part 1: {any}\n", .{p1});
+
+    const p2 = part2(allocator, numbers);
+    std.debug.print("Part 2: {any}\n", .{p2});
 }
 
 fn part1(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
@@ -26,6 +29,18 @@ fn part1(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
 
     var product: i32 = 1;
     for (entries[0..3]) |entry| {
+        product *= entry.key_ptr.*;
+    }
+
+    return product;
+}
+
+fn part2(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
+    const counts = try tallyNumbers(allocator, numbers);
+    const entries = try sortedEntries(allocator, counts);
+
+    var product: i32 = 1;
+    for (entries[entries.len - 3 .. entries.len]) |entry| {
         product *= entry.key_ptr.*;
     }
 
