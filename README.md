@@ -7,3 +7,9 @@ This year's Advent of Code is written in Zig!
 ```
 brew install zig zls
 ```
+
+## Running a day
+
+```
+zig run day01.zig
+```
