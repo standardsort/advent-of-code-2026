@@ -21,6 +21,18 @@ pub fn main(init: std.process.Init) !void {
 }
 
 fn part1(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
+    const counts = try tallyNumbers(allocator, numbers);
+    const entries = try sortedEntries(allocator, counts);
+
+    var product: i32 = 1;
+    for (entries[0..3]) |entry| {
+        product *= entry.key_ptr.*;
+    }
+
+    return product;
+}
+
+fn tallyNumbers(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !std.AutoHashMap(i32, i32) {
     var counts = std.AutoHashMap(i32, i32).init(allocator);
     for (numbers.items) |n| {
         if (counts.contains(n)) {
@@ -29,7 +41,10 @@ fn part1(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
             try counts.put(n, 1);
         }
     }
+    return counts;
+}
 
+fn sortedEntries(allocator: std.mem.Allocator, counts: std.AutoHashMap(i32, i32)) ![]Entry {
     var entries: std.ArrayList(Entry) = try .initCapacity(allocator, counts.count());
     var iterator = counts.iterator();
     while (iterator.next()) |entry| {
@@ -37,12 +52,7 @@ fn part1(allocator: std.mem.Allocator, numbers: std.ArrayList(i32)) !i32 {
     }
 
     std.mem.sort(Entry, entries.items, {}, sortEntry);
-    var product: i32 = 1;
-    for (entries.items[0..3]) |entry| {
-        product *= entry.key_ptr.*;
-    }
-
-    return product;
+    return entries.items;
 }
 
 fn sortEntry(_: void, lhs: Entry, rhs: Entry) bool {
