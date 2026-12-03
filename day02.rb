@@ -13,7 +13,7 @@ ORDERING = 'rvbgyo'.each_char.with_index.to_h.freeze
 
 INSTRUCTIONS = File.read('inputs/day02.txt').strip.freeze
 
-def distance(xs) = xs.prepend('r').each_cons(2).map { DISTANCES.dig(*it) }.sum
+def distance(coll) = coll.prepend('r').each_cons(2).map { DISTANCES.dig(*it) }.sum
 
 def part1 = distance(INSTRUCTIONS.chars)
 
