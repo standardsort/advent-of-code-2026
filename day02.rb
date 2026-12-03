@@ -9,8 +9,15 @@ DISTANCES = {
   'v' => { 'r' => 1, 'o' => 2, 'y' => 3, 'g' => 4, 'b' => 5, 'v' => 6 }
 }.freeze
 
+ORDERING = 'rvbgyo'.each_char.with_index.to_h.freeze
+
 INSTRUCTIONS = File.read('inputs/day02.txt').strip.freeze
 
-def part1 = INSTRUCTIONS.chars.prepend('r').each_cons(2).map { DISTANCES.dig(*it) }.sum
+def distance(xs) = xs.prepend('r').each_cons(2).map { DISTANCES.dig(*it) }.sum
+
+def part1 = distance(INSTRUCTIONS.chars)
+
+def part2 = distance(INSTRUCTIONS.chars.sort_by { ORDERING[it] })
 
 puts "Part 1: #{part1}"
+puts "Part 2: #{part2}"
