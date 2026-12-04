@@ -13,17 +13,17 @@ TREES = File.read('inputs/day03.txt')
 MAX_ROW = TREES.map(&:first).max
 MAX_COL = TREES.map(&:last).max
 
-def corners(pos, delta)
-  dy, dx = delta
-  [[dy, dx], [dx, -dy], [-dy, -dx]].reduce([pos]) do |arr, d|
-    yx = arr.last
-    arr << [yx[0] + d[0], yx[1] + d[1]]
-  end.drop(1)
+def corners(pos, dy, dx)
+  arr = [nil, nil, nil]
+  arr[0] = [pos[0] + dy, pos[1] + dx]
+  arr[1] = [arr[0][0] + dx, arr[0][1] - dy]
+  arr[2] = [arr[1][0] - dy, arr[1][1] - dx]
+  arr
 end
 
 def squares(pos, row_end)
   col_end = MAX_COL - pos[1]
-  (0...row_end).to_a.product((1..col_end).to_a).map { corners(pos, it) }
+  (0...row_end).to_a.product((1..col_end).to_a).map { corners(pos, *it) }
 end
 
 def solve(coll, row_end)
