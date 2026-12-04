@@ -14,18 +14,27 @@ MAX_ROW = TREES.map(&:first).max
 MAX_COL = TREES.map(&:last).max
 
 def corners(pos, delta)
-  [[0, delta], [delta, 0], [0, -delta]].reduce([pos]) do |arr, d|
+  dy, dx = delta
+  [[dy, dx], [dx, -dy], [-dy, -dx]].reduce([pos]) do |arr, d|
     yx = arr.last
     arr << [yx[0] + d[0], yx[1] + d[1]]
   end.drop(1)
 end
 
-def squares(pos) = (1..(MAX_COL - pos[1])).map { corners(pos, it) }
-
-def part1
-  TREES.flat_map { squares(it) }
-       .filter { it.all?(TREES.method(:include?)) }
-       .count
+def squares(pos, row_end)
+  col_end = MAX_COL - pos[1]
+  (0...row_end).to_a.product((1..col_end).to_a).map { corners(pos, it) }
 end
 
+def solve(coll, row_end)
+  coll.flat_map { squares(it, row_end) }
+      .filter { it.all?(TREES.method(:include?)) }
+      .count
+end
+
+def part1 = solve(TREES, 1)
+
+def part2 = solve(TREES.lazy, MAX_ROW)
+
 puts "Part 1: #{part1}"
+puts "Part 2: #{part2}"
