@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-TREES = File.read('inputs/day03.txt')
+TREES = File.read("inputs/day03.txt")
             .split
             .to_enum
             .with_index
             .flat_map do |row, y|
-              row.each_char.with_index.filter_map { |ch, x| [y, x] if ch == '#' }
+              row.each_char.with_index.filter_map { |ch, x| [y, x] if ch == "#" }
             end
             .to_set
             .freeze
