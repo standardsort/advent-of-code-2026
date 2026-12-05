@@ -28,7 +28,7 @@ def bfs
     until work.empty?
       buttons = work.slice!(0)
       display = buttons.reduce("0") { |d, op| op.f.call(d) }
-      next if visited.include?(display) || !yield(buttons)
+      next if visited.include?(display) || !yield(display, buttons)
 
       visited.add(display)
       BUTTONS.each { |b| work << (buttons + [b]) }
@@ -36,8 +36,9 @@ def bfs
   end
 end
 
-def part1
-  bfs { |buttons| buttons.length <= 3 }.uniq.map(&:to_i).sum
-end
+def solve(&) = bfs(&).map(&:to_i).sum
+def part1 = solve { |_, buttons| buttons.length <= 3 }
+def part2 = solve { |display, _| display.length <= 4 }
 
 puts "Part 1: #{part1}"
+puts "Part 2: #{part2}"
