@@ -19,15 +19,19 @@ rescue InvalidMergeError
   nil
 end
 
-def part1
-  BARCODES.map do |barcode|
-    code = barcode.chars
-    chars = code.uniq.count { it != "?" }
-    next 1 if chars.zero?
+def letters(code) = code.uniq.count { it != "?" }
 
-    (chars..code.length).find { |len| fold(code, len) }
-  end
-  .sum
+def search(code, chars) = (chars..code.length).find { |len| fold(code, len) }
+
+def solve(barcodes)
+  barcodes.map(&:chars)
+          .map { [it, letters(it)] }
+          .map { |code, chars| chars.zero? ? 1 : search(code, chars) }
+          .sum
 end
 
+def part1 = solve(BARCODES)
+def part2 = solve([BARCODES.join])
+
 puts "Part 1: #{part1}"
+puts "Part 2: #{part2}"
