@@ -12,3 +12,16 @@
 AllCops:
     NewCops: enable
     TargetRubyVersion: 4
+
+Style/StringLiterals:
+    EnforcedStyle: double_quotes
+
+Style/EmptyClassDefinition:
+    AllowedParentClasses:
+        - StandardError
+
+Naming/MethodParameterName:
+    MinNameLength: 2
+
+Metrics/AbcSize:
+    Max: 20
