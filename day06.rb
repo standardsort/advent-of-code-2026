@@ -33,6 +33,12 @@ LIGHTS = {}.tap do |h|
   end
 end.freeze
 
+def flip_y(h) = h.transform_values { |x, y| [x, SIDE_LENGTH - y - 1] }
+def translate_y(dy, h) = h.transform_values { |x, y| [x, y + dy] }
+def translate_x(dx, h) = h.transform_values { |x, y| [x + dx, y] }
+
 def part1 = LIGHTS.find { it[1] == [SIDE_LENGTH / 2, SIDE_LENGTH / 2] }.first
+def part2 = translate_x(20, translate_y(26, flip_y(LIGHTS.slice(1, 2, 3, 2026))))[2026].join(",")
 
 puts "Part 1: #{part1}"
+puts "Part 2: #{part2}"
