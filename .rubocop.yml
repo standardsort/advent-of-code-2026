@@ -22,6 +22,7 @@ Style/EmptyClassDefinition:
 
 Naming/MethodParameterName:
     MinNameLength: 2
+    AllowedNames: [i, j, h]
 
 Metrics/AbcSize:
     Max: 20
